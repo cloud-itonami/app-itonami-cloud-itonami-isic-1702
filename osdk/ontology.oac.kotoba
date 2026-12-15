@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1702
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.corrugatedpackagingplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1702")
+  (:iri-base "https://itonami.cloud/ns/corrugated-packaging-plant-operations#")
+
+  (class :corrugated-packaging-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/batchId)
+    (:required [:corrugated-packaging-plant-operations/batchId :corrugated-packaging-plant-operations/boardGrade :corrugated-packaging-plant-operations/containerType :corrugated-packaging-plant-operations/quantityProduced :corrugated-packaging-plant-operations/burstStrengthKpa :corrugated-packaging-plant-operations/edgeCrushTestN :corrugated-packaging-plant-operations/batchTimestamp :corrugated-packaging-plant-operations/lineId])
+    (:invariant "The advisor must never issue direct corrugator or converting-line equipment control commands; it may only propose coordination actions for o")
+    (:meaning "Autonomous LLM advisor that proposes plant operations coordination actions without direct equipment control authority."))
+
+  (class :corrugated-packaging-plant-operations/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/scheduleId)
+    (:required [:corrugated-packaging-plant-operations/scheduleId :corrugated-packaging-plant-operations/equipmentId :corrugated-packaging-plant-operations/maintenanceType :corrugated-packaging-plant-operations/scheduledDate :corrugated-packaging-plant-operations/estimatedDurationHours :corrugated-packaging-plant-operations/completed :corrugated-packaging-plant-operations/technicianId :corrugated-packaging-plant-operations/lineId])
+    (:invariant "Every action proposed by the advisor must pass through the Governor before execution; the Governor maintains an append-only audit ledger of")
+    (:meaning "Independent Governor implementing langgraph-clj StateGraph that validates and gates advisor-proposed actions against safety and operational"))
+
+  (class :corrugated-packaging-plant-operations/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/concernId)
+    (:required [:corrugated-packaging-plant-operations/concernId :corrugated-packaging-plant-operations/severity :corrugated-packaging-plant-operations/description :corrugated-packaging-plant-operations/reportedBy :corrugated-packaging-plant-operations/reportedAt :corrugated-packaging-plant-operations/resolved :corrugated-packaging-plant-operations/relatedEquipmentId :corrugated-packaging-plant-operations/lineId])
+    (:invariant "Ledger entries are immutable once written; corrections must be appended as new entries rather than modifying existing records.")
+    (:meaning "Append-only audit ledger recording all production batch entries, quality test results, and maintenance events for traceability."))
+
+  (class :corrugated-packaging-plant-operations/OutboundShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/shipmentId)
+    (:required [:corrugated-packaging-plant-operations/shipmentId :corrugated-packaging-plant-operations/destinationAddress :corrugated-packaging-plant-operations/totalQuantity :corrugated-packaging-plant-operations/shippingDate :corrugated-packaging-plant-operations/carrierName :corrugated-packaging-plant-operations/trackingNumber :corrugated-packaging-plant-operations/delivered :corrugated-packaging-plant-operations/batchId])
+    (:invariant "No production batch may be logged against a corrugator line that has an unresolved safety concern with severity of critical or high.")
+    (:meaning "Governor-enforced gate that blocks production line operations when unresolved critical safety concerns exist."))
+
+  (class :corrugated-packaging-plant-operations/CorrugatorLine
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/lineId)
+    (:required [:corrugated-packaging-plant-operations/lineId :corrugated-packaging-plant-operations/lineName :corrugated-packaging-plant-operations/lineType :corrugated-packaging-plant-operations/operationalStatus :corrugated-packaging-plant-operations/lastMaintenanceDate :corrugated-packaging-plant-operations/maxSpeedMpm])
+    (:invariant "A production batch cannot be marked complete unless all required quality tests (burst strength, edge crush test) have been recorded and pass")
+    (:meaning "Validation layer ensuring production batch quality test records meet ISIC 1702 corrugated packaging specifications."))
+
+  (class :corrugated-packaging-plant-operations/QualityTestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:corrugated-packaging-plant-operations/DomainGovernedArtifact])
+    (:primary-key :corrugated-packaging-plant-operations/testRecordId)
+    (:required [:corrugated-packaging-plant-operations/testRecordId :corrugated-packaging-plant-operations/testType :corrugated-packaging-plant-operations/measuredValue :corrugated-packaging-plant-operations/unitOfMeasure :corrugated-packaging-plant-operations/testedAt :corrugated-packaging-plant-operations/passed :corrugated-packaging-plant-operations/batchId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An individual quality test measurement (burst strength, edge crush test, etc.) associated with a production batch."))
+
+  (relation :corrugated-packaging-plant-operations/batchQualityTests
+    (:from :corrugated-packaging-plant-operations/ProductionBatch)
+    (:to :corrugated-packaging-plant-operations/QualityTestRecord)
+    (:foreign-key :corrugated-packaging-plant-operations/batchId))
+
+  (relation :corrugated-packaging-plant-operations/lineMaintenanceSchedules
+    (:from :corrugated-packaging-plant-operations/CorrugatorLine)
+    (:to :corrugated-packaging-plant-operations/MaintenanceSchedule)
+    (:foreign-key :corrugated-packaging-plant-operations/lineId))
+
+  (relation :corrugated-packaging-plant-operations/lineProductionBatches
+    (:from :corrugated-packaging-plant-operations/CorrugatorLine)
+    (:to :corrugated-packaging-plant-operations/ProductionBatch)
+    (:foreign-key :corrugated-packaging-plant-operations/lineId))
+
+  (relation :corrugated-packaging-plant-operations/batchOutboundShipments
+    (:from :corrugated-packaging-plant-operations/ProductionBatch)
+    (:to :corrugated-packaging-plant-operations/OutboundShipment)
+    (:foreign-key :corrugated-packaging-plant-operations/batchId))
+
+  (relation :corrugated-packaging-plant-operations/lineSafetyConcerns
+    (:from :corrugated-packaging-plant-operations/CorrugatorLine)
+    (:to :corrugated-packaging-plant-operations/SafetyConcern)
+    (:foreign-key :corrugated-packaging-plant-operations/lineId))
+
+  (action :corrugated-packaging-plant-operations/log-production-batch
+    (:target :corrugated-packaging-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new production batch record with board/container grade, quantity, and quality data."))
+
+  (action :corrugated-packaging-plant-operations/schedule-maintenance
+    (:target :corrugated-packaging-plant-operations/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a maintenance schedule entry for a corrugator or converting line."))
+
+  (action :corrugated-packaging-plant-operations/flag-safety-concern
+    (:target :corrugated-packaging-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern with severity classification and description."))
+
+  (action :corrugated-packaging-plant-operations/dispatch-outbound-shipment
+    (:target :corrugated-packaging-plant-operations/OutboundShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new outbound shipment record linking production batches to a destination."))
+
+  (action :corrugated-packaging-plant-operations/record-quality-test
+    (:target :corrugated-packaging-plant-operations/QualityTestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an individual quality test measurement against a production batch."))
+
+  (action :corrugated-packaging-plant-operations/update-line-status
+    (:target :corrugated-packaging-plant-operations/CorrugatorLine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the operational status of a corrugator or converting line."))
+
+)
