@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { SafetyConcern } from './SafetyConcern.js';
+import type { Isic1702SchemeEntry } from './Isic1702SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CorrugatorLine {
+export namespace Isic1702Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenanceDate'
-    | 'lineId'
-    | 'lineName'
-    | 'lineType'
-    | 'maxSpeedMpm'
-    | 'operationalStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceSchedules: MaintenanceSchedule.ObjectSet;
-    readonly productionBatches: ProductionBatch.ObjectSet;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1702SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,39 +70,39 @@ export namespace CorrugatorLine {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'ReceiptId'
      */
-    readonly lineId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineType'
+     *   display name: 'RootCid'
      */
-    readonly lineType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxSpeedMpm'
+     *   display name: 'SchemeEntryId'
      */
-    readonly maxSpeedMpm: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'StorageBackend'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace CorrugatorLine {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CorrugatorLine, CorrugatorLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1702Receipt, Isic1702Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CorrugatorLine.Props = keyof CorrugatorLine.Props,
-  > = $Osdk.Instance<CorrugatorLine, OPTIONS, K>;
+    K extends keyof Isic1702Receipt.Props = keyof Isic1702Receipt.Props,
+  > = $Osdk.Instance<Isic1702Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CorrugatorLine.Props = keyof CorrugatorLine.Props,
+    K extends keyof Isic1702Receipt.Props = keyof Isic1702Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CorrugatorLine extends $ObjectTypeDefinition {
+export interface Isic1702Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CorrugatorLine';
-  primaryKeyApiName: 'lineId';
+  apiName: 'Isic1702Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CorrugatorLine.ObjectSet;
-    props: CorrugatorLine.Props;
-    linksType: CorrugatorLine.Links;
-    strictProps: CorrugatorLine.StrictProps;
-    requiredProps: 'lineId';
-    apiName: 'CorrugatorLine';
-    description: 'A corrugating or converting line (corrugator, printer-slotter, flexo-folder-gluer, die-cutter) within the plant.';
-    displayName: 'Corrugator Line';
+    objectSet: Isic1702Receipt.ObjectSet;
+    props: Isic1702Receipt.Props;
+    linksType: Isic1702Receipt.Links;
+    strictProps: Isic1702Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1702Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1702.';
+    displayName: 'ISIC-1702 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface CorrugatorLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceSchedules: $ObjectMetadata.Link<MaintenanceSchedule, true>;
-      productionBatches: $ObjectMetadata.Link<ProductionBatch, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1702SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,39 +205,39 @@ export interface CorrugatorLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'ReceiptId'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineType'
+       *   display name: 'RootCid'
        */
-      lineType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxSpeedMpm'
+       *   display name: 'SchemeEntryId'
        */
-      maxSpeedMpm: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'StorageBackend'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface CorrugatorLine extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CorrugatorLine';
+    rid: 'ri.Isic1702Receipt';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CorrugatorLine = {
+export const Isic1702Receipt = {
   type: 'object',
-  apiName: 'CorrugatorLine',
+  apiName: 'Isic1702Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CorrugatorLine',
+    rid: 'ri.Isic1702Receipt',
   },
-} satisfies CorrugatorLine & { internalDoNotUseMetadata: { rid: string } } as CorrugatorLine;
+} satisfies Isic1702Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1702Receipt;

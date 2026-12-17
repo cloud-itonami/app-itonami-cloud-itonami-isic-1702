@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1702SchemeEntry } from './Isic1702SchemeEntry.js';
+import type { Isic1702CrosswalkEdge } from './Isic1702CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,58 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OutboundShipment {
+export namespace Isic1702ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'carrierName'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'delivered'
-    | 'destinationAddress'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'shipmentId'
-    | 'shippingDate'
-    | 'totalQuantity'
-    | 'trackingNumber'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly productionBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly crosswalkEdges: Isic1702CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1702SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CarrierName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Delivered'
-     */
-    readonly delivered: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationAddress'
-     */
-    readonly destinationAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,27 +91,33 @@ export namespace OutboundShipment {
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippingDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shippingDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalQuantity'
+     *   display name: 'ParentConceptCode'
      */
-    readonly totalQuantity: $PropType['integer'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackingNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trackingNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace OutboundShipment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OutboundShipment, OutboundShipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1702ConceptNode, Isic1702ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutboundShipment.Props = keyof OutboundShipment.Props,
-  > = $Osdk.Instance<OutboundShipment, OPTIONS, K>;
+    K extends keyof Isic1702ConceptNode.Props = keyof Isic1702ConceptNode.Props,
+  > = $Osdk.Instance<Isic1702ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutboundShipment.Props = keyof OutboundShipment.Props,
+    K extends keyof Isic1702ConceptNode.Props = keyof Isic1702ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OutboundShipment extends $ObjectTypeDefinition {
+export interface Isic1702ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OutboundShipment';
-  primaryKeyApiName: 'shipmentId';
+  apiName: 'Isic1702ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OutboundShipment.ObjectSet;
-    props: OutboundShipment.Props;
-    linksType: OutboundShipment.Links;
-    strictProps: OutboundShipment.StrictProps;
-    requiredProps: 'shipmentId';
-    apiName: 'OutboundShipment';
-    description: 'A shipment record for corrugated-board sheets or boxes dispatched from the plant.';
-    displayName: 'Outbound Shipment';
+    objectSet: Isic1702ConceptNode.ObjectSet;
+    props: Isic1702ConceptNode.Props;
+    linksType: Isic1702ConceptNode.Links;
+    strictProps: Isic1702ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1702ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1702 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,48 +169,49 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1702CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1702SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CarrierName'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Delivered'
-       */
-      delivered: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationAddress'
-       */
-      destinationAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +233,33 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'HierarchyDepth'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippingDate'
+       *   display name: 'OntologyVerificationState'
        */
-      shippingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalQuantity'
+       *   display name: 'ParentConceptCode'
        */
-      totalQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OutboundShipment';
+    rid: 'ri.Isic1702ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OutboundShipment = {
+export const Isic1702ConceptNode = {
   type: 'object',
-  apiName: 'OutboundShipment',
+  apiName: 'Isic1702ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OutboundShipment',
+    rid: 'ri.Isic1702ConceptNode',
   },
-} satisfies OutboundShipment & { internalDoNotUseMetadata: { rid: string } } as OutboundShipment;
+} satisfies Isic1702ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1702ConceptNode;
